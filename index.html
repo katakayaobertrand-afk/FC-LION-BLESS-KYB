@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FC LION BLESSÉ — ROBENGA (Coach Timothée)</title>
+  <style>
+    :root {
+      --primary: #155eef;
+      --primary-dark: #0b3da8;
+      --primary-soft: #edf4ff;
+      --gold: #f5b400;
+      --gold-dark: #b77900;
+      --bg: #f5f7fb;
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #172033;
+      --muted: #5c687d;
+      --border: #dce3ef;
+      --success: #12805c;
+      --success-soft: #e6f6f0;
+      --danger: #c43232;
+      --danger-soft: #fdecec;
+      --shadow: 0 8px 24px rgba(15, 29, 64, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #app-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.075;
+    }
+
+    #app-watermark img {
+      width: min(72vw, 380px);
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.14));
+      transform: rotate(-4deg);
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      border: 1px solid rgba(245, 180, 0, 0.35);
+    }
+
+    .topbar-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: #0d121c;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 2px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .club-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .club-sub {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      color: #e6f0ff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .coach-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(245, 180, 0, 0.2);
+      border: 1px solid rgba(245, 180, 0, 0.55);
+      color: #ffe58f;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .wa-header-btn {
+      background: #16a34a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: 0 4px 12px rgba(15, 29, 64, 0.04);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--primary-dark);
+    }
+
+    .stat-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(15, 29, 64, 0.04);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(21, 94, 239, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 29, 64, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .day-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .day-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .row-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .input-sm {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+
+    .add-player-form {
+      display: grid;
+      grid-template-columns: auto 74px 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 480px) {
+      .add-player-form {
+        grid-template-columns: auto 1fr;
+      }
+      .add-player-form .num-col {
+        width: 100%;
+      }
+      .add-player-form .add-btn {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .avatar-pick-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px dashed var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 0;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .avatar-pick-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .auto-cam-box {
+      margin-top: 10px;
+      border: 1.5px solid var(--primary);
+      background: #0d1526;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+    }
+
+    .auto-cam-box.open {
+      display: block;
+    }
+
+    .cam-stage {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      background: #000;
+    }
+
+    .cam-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cam-countdown {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffe58f;
+      pointer-events: none;
+    }
+
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      transition: all 0.14s ease;
+    }
+
+    .player-item.paid {
+      background: var(--success-soft);
+      border-color: #7dd3b5;
+    }
+
+    .player-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .player-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid #c7d9ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .player-item.paid .player-avatar {
+      border-color: var(--success);
+    }
+
+    .player-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .player-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .player-name {
+      font-weight: 800;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .toto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      background: #fff8e1;
+      color: #8a5a00;
+      border: 1px solid #f4d06f;
+    }
+
+    .toto-pill.complete {
+      background: #e6f6f0;
+      color: var(--success);
+      border-color: #7dd3b5;
+    }
+
+    .player-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: #f1f4f9;
+      color: var(--muted);
+      min-width: 68px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .player-item.paid .status-chip {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .session-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+
+    .session-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .poster-preview {
+      background: linear-gradient(155deg, #0b1630, #153e8d);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      border: 2px solid rgba(245, 180, 0, 0.55);
+      box-shadow: var(--shadow);
+    }
+
+    .poster-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .poster-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: #0b0f17;
+      border: 1.5px solid var(--gold);
+      padding: 2px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .convoked-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .convoked-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px 8px 3px 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .convoked-chip img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 36, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #172033;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #f9fbff;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-watermark" aria-hidden="true">
+    <img id="watermarkImg" alt="" />
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-head">
+        <div class="topbar-left">
+          <button type="button" class="logo-btn" id="logoTrigger" title="Changer l'écusson du club">
+            <img id="headerLogoImg" alt="Écusson FC Lion Blessé" />
+          </button>
+          <div>
+            <h1 class="club-title">FC LION BLESSÉ — ROBENGA</h1>
+            <p class="club-sub">
+              <span class="coach-badge">Coach Timothée</span>
+              <span>Cotisations • Entraînements • Matchs</span>
+            </p>
+          </div>
+        </div>
+        <a id="headerWaLink" class="wa-header-btn" href="https://wa.me/71730120" target="_blank" rel="noopener">
+          💬 WhatsApp
+        </a>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Compteurs financiers">
+      <div class="stat-card">
+        <div class="stat-label">Séance active</div>
+        <div class="stat-value" id="statSession">0 FCFA</div>
+        <div class="stat-sub" id="statSessionCount">0 / 0 payés (max 50F)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Week-end</div>
+        <div class="stat-value" id="statWeekend">0 FCFA</div>
+        <div class="stat-sub" id="statWeekendDetail">Sam 0F • Dim 0F</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Caisse Globale</div>
+        <div class="stat-value" id="statGlobal">0 FCFA</div>
+        <div class="stat-sub" id="statTotoGlobal">Toto cumulé : 0F</div>
+      </div>
+    </section>
+
+    <nav class="tabs-nav" aria-label="Navigation principale">
+      <button type="button" class="tab-btn active" data-tab="cotisations">Cotisations</button>
+      <button type="button" class="tab-btn" data-tab="entrainements">Entraînements</button>
+      <button type="button" class="tab-btn" data-tab="match">Jour de Match</button>
+    </nav>
+
+    <!-- ONGLET 1 : COTISATIONS & TOTO -->
+    <main id="tab-cotisations" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>Séance du week-end (max 50 FCFA / séance)</span>
+          <span class="muted" id="activeDayLabel">Samedi</span>
+        </div>
+        <div class="day-switcher">
+          <button type="button" class="day-btn active" id="btnDaySat">Samedi</button>
+          <button type="button" class="day-btn" id="btnDaySun">Dimanche</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label class="muted" for="weekendDateInput">Date du week-end</label>
+            <input type="date" id="weekendDateInput" class="input input-sm" />
+          </div>
+          <div>
+            <label class="muted" for="totoRequiredInput">Toto exigé par joueur (FCFA)</label>
+            <input type="number" id="totoRequiredInput" class="input input-sm" min="50" step="50" value="200" />
+          </div>
+        </div>
+        <div class="switch-row">
+          <span>Ouverture auto WhatsApp (Coach Timothée : <span id="waDisplayNum">71730120</span>)</span>
+          <input type="checkbox" id="autoWaToggle" style="width:18px;height:18px;cursor:pointer;" />
+        </div>
+        <div class="row-controls">
+          <button type="button" class="btn btn-success btn-sm" id="btnPayAll50">Valider tous (50F)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnArchiveWeekend">Archiver week-end</button>
+          <button type="button" class="btn btn-wa btn-sm" id="btnSendWaBilan">Envoyer bilan WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Ajouter un joueur + Photo auto</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnToggleAutoCam">📷 Caméra auto</button>
+        </div>
+        <form id="addPlayerForm" class="add-player-form">
+          <button type="button" class="avatar-pick-btn" id="newPlayerPhotoBtn" title="Prendre ou choisir une photo">
+            <span id="newPlayerPhotoPreview">📷<br/>Photo</span>
+          </button>
+          <input type="number" id="newPlayerNum" class="input num-col" placeholder="N°" min="1" max="99" />
+          <input type="text" id="newPlayerName" class="input" placeholder="Nom ou surnom du joueur..." required />
+          <button type="submit" class="btn btn-primary add-btn">+ Ajouter</button>
+        </form>
+        <input type="file" id="newPlayerFileInput" accept="image/*" capture="environment" style="display:none;" />
+
+        <div class="auto-cam-box" id="autoCamBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.84rem;">Capture photo automatique (3s)</strong>
+            <button type="button" class="btn btn-outline btn-sm" id="btnSwitchCam">🔄 Caméra</button>
+          </div>
+          <div class="cam-stage">
+            <video id="autoCamVideo" autoplay playsinline muted></video>
+            <div class="cam-countdown" id="camCountdown">3</div>
+          </div>
+          <div class="row-controls" style="justify-content:center;">
+            <button type="button" class="btn btn-success btn-sm" id="btnStartAutoCountdown">▶ Capturer auto (3s)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSnapNow">📸 Capturer maintenant</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnCloseCam">Fermer</button>
+          </div>
+          <p class="muted" style="color:#cbd5e1;margin:8px 0 0;text-align:center;" id="camStatusText">
+            Si la caméra n'est pas autorisée, cliquez sur le cercle photo pour choisir une image.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Effectif & Toto (<span id="playerCountLabel">0</span>)</span>
+          <input type="text" id="searchPlayerInput" class="input input-sm" placeholder="Rechercher..." style="max-width:170px;" />
+        </div>
+        <div id="playerList" class="player-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Historique des week-ends archivés</span>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="btnClearHistory">Vider</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </main>
+
+    <!-- ONGLET 2 : ENTRAÎNEMENTS -->
+    <main id="tab-entrainements" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Nouvelle séance d'entraînement</span>
+          <button type="button" class="btn btn-wa btn-sm" id="btnSendWaTraining">💬 Envoyer programme</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <input type="text" id="trDayInput" class="input input-sm" placeholder="Jour (ex: Mercredi 16h30)" />
+          <input type="text" id="trFocusInput" class="input input-sm" placeholder="Thème (ex: Petits poteaux & pressing)" />
+        </div>
+        <textarea id="trNotesInput" rows="2" class="input input-sm" placeholder="Exercices, consignes de Coach Timothée..." style="margin-bottom:8px;"></textarea>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddTraining">+ Ajouter la séance</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Programme des séances</span></div>
+        <div id="trainingList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Matériel du coach</span></div>
+        <div id="gearList"></div>
+      </div>
+    </main>
+
+    <!-- ONGLET 3 : JOUR DE MATCH -->
+    <main id="tab-match" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Préparer l'annonce Jour de Match</span>
+          <button type="button" class="btn btn-wa btn-sm" id="btnSendWaMatch">💬 Publier sur WhatsApp</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label class="muted">Adversaire</label>
+            <input type="text" id="matchOpponent" class="input input-sm" value="Équipe adverse" />
+          </div>
+          <div>
+            <label class="muted">Compétition / Type</label>
+            <input type="text" id="matchCompetition" class="input input-sm" value="Match amical / Petits poteaux" />
+          </div>
+          <div>
+            <label class="muted">Date & Coup d'envoi</label>
+            <input type="text" id="matchTime" class="input input-sm" value="Dimanche — Coup d'envoi 15h30" />
+          </div>
+          <div>
+            <label class="muted">Lieu / Terrain & RDV</label>
+            <input type="text" id="matchVenue" class="input input-sm" value="Terrain de Robenga (RDV 14h45)" />
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label class="muted">Tenue & mot de Coach Timothée</label>
+          <input type="text" id="matchNote" class="input input-sm" value="Tenue complète du club • Ponctualité et solidarité exigées." />
+        </div>
+        <div class="row-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnSelectAllConvoked">Convoquer tous</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnClearConvoked">Tout décocher</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveMatchHistory">Enregistrer match</button>
+        </div>
+        <div id="convocationChecklist" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+
+      <div class="poster-preview" id="matchPosterPreview">
+        <div class="poster-header">
+          <img id="posterLogoImg" class="poster-logo" alt="Logo FC Lion Blessé" />
+          <div>
+            <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.8px;color:#ffe58f;font-weight:800;">
+              JOUR DE MATCH • ROBENGA
+            </div>
+            <div style="font-size:1.05rem;font-weight:900;">
+              FC LION BLESSÉ vs <span id="posterOpponent">Équipe adverse</span>
+            </div>
+            <div style="font-size:0.78rem;color:#dbeafe;" id="posterCompetition">Match amical / Petits poteaux</div>
+          </div>
+        </div>
+        <div style="font-size:0.84rem;display:grid;gap:4px;">
+          <div>🕒 <strong>Horaire :</strong> <span id="posterTime">Dimanche — Coup d'envoi 15h30</span></div>
+          <div>📍 <strong>Lieu :</strong> <span id="posterVenue">Terrain de Robenga (RDV 14h45)</span></div>
+          <div>🎙️ <strong>Coach Timothée :</strong> <span id="posterNote">Tenue complète du club • Ponctualité et solidarité exigées.</span></div>
+        </div>
+        <div style="margin-top:10px;">
+          <div style="font-size:0.76rem;font-weight:800;color:#ffe58f;">
+            Joueurs convoqués (<span id="posterConvokedCount">0</span>) :
+          </div>
+          <div class="convoked-strip" id="posterConvokedStrip"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="card-title"><span>Historique des matchs</span></div>
+        <div id="matchHistoryList"></div>
+      </div>
+    </main>
+
+    <!-- PARAMÈTRES WHATSAPP & PARTAGE -->
+    <div class="card" style="margin-top:12px;">
+      <div class="card-title"><span>Numéro WhatsApp & Partage de l'application</span></div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div>
+          <label class="muted" for="waNumberInput">Numéro WhatsApp destinataire</label>
+          <input type="text" id="waNumberInput" class="input input-sm" value="71730120" />
+        </div>
+        <div>
+          <label class="muted" for="waPrefixInput">Indicatif pays (optionnel)</label>
+          <input type="text" id="waPrefixInput" class="input input-sm" value="" placeholder="Ex: 228 ou vide" />
+        </div>
+      </div>
+      <div class="row-controls">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnSaveWaConfig">Enregistrer numéro</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnCopyShareGuide">Copier guide GitHub Pages</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnImportLogoFile">Importer logo image</button>
+      </div>
+      <input type="file" id="logoFileInput" accept="image/*" style="display:none;" />
+    </div>
+  </div>
+
+  <!-- MODAL FICHE JOUEUR & TOTO -->
+  <div class="modal-backdrop" id="playerModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>Fiche Joueur & Toto</span>
+        <button type="button" class="btn btn-outline btn-sm" id="closePlayerModal">✕</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <button type="button" class="avatar-pick-btn" id="modalPhotoBtn" style="width:68px;height:68px;">
+          <span id="modalPhotoPreview">📷</span>
+        </button>
+        <div style="flex:1;">
+          <div class="muted">Touchez la photo pour changer ou capturer</div>
+          <div style="font-weight:800;font-size:0.92rem;margin-top:2px;" id="modalTotoSummary">Toto : 0F</div>
+        </div>
+      </div>
+      <input type="file" id="modalPhotoInput" accept="image/*" capture="environment" style="display:none;" />
+
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div>
+          <label class="muted">Nom / Surnom</label>
+          <input type="text" id="modalNameInput" class="input input-sm" />
+        </div>
+        <div>
+          <label class="muted">Numéro maillot</label>
+          <input type="number" id="modalNumInput" class="input input-sm" min="1" max="99" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label class="muted">Cotisation séance (0 à 50F)</label>
+          <input type="number" id="modalSessionInput" class="input input-sm" min="0" max="50" />
+        </div>
+        <div>
+          <label class="muted">Toto cumulé (FCFA)</label>
+          <input type="number" id="modalTotoInput" class="input input-sm" min="0" step="10" />
+        </div>
+      </div>
+      <div class="row-controls">
+        <button type="button" class="btn btn-primary btn-sm" id="savePlayerModalBtn">Enregistrer</button>
+        <button type="button" class="btn btn-wa btn-sm" id="modalSendWaBtn">💬 WhatsApp joueur</button>
+        <button type="button" class="btn btn-danger-soft btn-sm" id="deletePlayerModalBtn">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "fc_lion_blesse_robenga_v3";
+      const MAX_SESSION_FEE = 50;
+
+      // Écusson vectoriel de secours (lion doré couronné sur ballon, "FC LION BLESSÉ • Ensemble, plus forts • 2025")
+      const SVG_CREST = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe066"/>
+            <stop offset="50%" stop-color="#f5b400"/>
+            <stop offset="100%" stop-color="#b77900"/>
+          </linearGradient>
+        </defs>
+        <path d="M45 45 Q200 15 355 45 L335 235 Q310 345 200 398 Q90 345 65 235 Z" fill="#0d1118" stroke="url(#goldGrad)" stroke-width="10"/>
+        <path d="M62 60 Q200 34 338 60 L320 228 Q298 328 200 376 Q102 328 80 228 Z" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+        <polygon points="105,155 111,170 127,171 115,181 119,197 105,188 91,197 95,181 83,171 99,170" fill="url(#goldGrad)"/>
+        <polygon points="295,155 301,170 317,171 305,181 309,197 295,188 281,197 285,181 273,171 289,170" fill="url(#goldGrad)"/>
+        <polygon points="155,82 175,45 190,72 200,36 210,72 225,45 245,82 232,102 168,102" fill="url(#goldGrad)" stroke="#7a4f00" stroke-width="3"/>
+        <circle cx="200" cy="64" r="6" fill="#d91e2a"/>
+        <circle cx="176" cy="78" r="5" fill="#d91e2a"/>
+        <circle cx="224" cy="78" r="5" fill="#d91e2a"/>
+        <circle cx="200" cy="148" r="56" fill="url(#goldGrad)" stroke="#7a4f00" stroke-width="4"/>
+        <circle cx="200" cy="152" r="42" fill="#f9a825"/>
+        <circle cx="184" cy="144" r="7" fill="#172033"/><circle cx="186" cy="142" r="2.5" fill="#fff"/>
+        <circle cx="216" cy="144" r="7" fill="#172033"/><circle cx="218" cy="142" r="2.5" fill="#fff"/>
+        <polygon points="193,157 207,157 200,167" fill="#5c2c06"/>
+        <path d="M182 173 Q200 186 218 173 L214 188 Q200 197 186 188 Z" fill="#8e161d"/>
+        <circle cx="200" cy="235" r="34" fill="#ffffff" stroke="#111827" stroke-width="4"/>
+        <polygon points="200,213 214,224 209,241 191,241 186,224" fill="#111827"/>
+        <path d="M115 245 Q138 212 168 225 Q176 232 166 244 Q146 238 130 258 Z" fill="url(#goldGrad)" stroke="#7a4f00" stroke-width="2.5"/>
+        <path d="M285 245 Q262 212 232 225 Q224 232 234 244 Q254 238 270 258 Z" fill="url(#goldGrad)" stroke="#7a4f00" stroke-width="2.5"/>
+        <path d="M25 242 Q200 215 375 242 L362 298 Q200 274 38 298 Z" fill="#0d1118" stroke="url(#goldGrad)" stroke-width="5"/>
+        <rect x="166" y="216" width="68" height="30" rx="6" fill="#0d1118" stroke="url(#goldGrad)" stroke-width="3"/>
+        <text x="200" y="237" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="18" font-weight="900">FC</text>
+        <text x="200" y="274" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="25" font-weight="900">
+          <tspan fill="#ffffff">LION </tspan><tspan fill="#ffd43b">BLESSÉ</tspan>
+        </text>
+        <path d="M105 316 L142 346 L134 352 L98 320 Z" fill="#d91e2a"/>
+        <path d="M295 316 L258 346 L266 352 L302 320 Z" fill="#d91e2a"/>
+        <text x="200" y="313" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-style="italic" font-size="16" font-weight="700">Ensemble, plus forts</text>
+        <text x="200" y="340" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="18" font-weight="900">2025</text>
+        <polygon points="200,350 205,361 217,362 208,370 211,382 200,375 189,382 192,370 183,362 195,361" fill="url(#goldGrad)"/>
+      </svg>`;
+
+      const DEFAULT_CREST_URL = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SVG_CREST);
+
+      function todayISO() {
+        const d = new Date();
+        return d.toISOString().slice(0, 10);
+      }
+
+      const defaultState = {
+        activeTab: "cotisations",
+        activeDay: "sat",
+        weekendDate: todayISO(),
+        totoRequired: 200,
+        customLogoDataUrl: "",
+        waNumber: "71730120",
+        waPrefix: "",
+        autoWaEnabled: false,
+        lastAutoWaAt: 0,
+        players: [
+          { id: "p1", name: "Koffi Mensah", number: 7, photo: "", toto: 100, sat: 50, sun: 0, convoked: true },
+          { id: "p2", name: "Sékou Traoré", number: 9, photo: "", toto: 150, sat: 50, sun: 50, convoked: true },
+          { id: "p3", name: "Éric Lawson", number: 4, photo: "", toto: 50, sat: 0, sun: 50, convoked: true },
+          { id: "p4", name: "Junior Agbo", number: 10, photo: "", toto: 200, sat: 50, sun: 50, convoked: true }
+        ],
+        history: [],
+        trainings: [
+          { id: "t1", day: "Mercredi — 16h30", focus: "Passes courtes & pressing haut", notes: "Échauffement 15 min, jeux réduits en 4v4, finition rapide." },
+          { id: "t2", day: "Vendredi — 16h30", focus: "Mise en place & coups de pied arrêtés", notes: "Bloc compact, transitions rapides, récupération active." },
+          { id: "t3", day: "Samedi — 15h00", focus: "Activation avant week-end & petits poteaux", notes: "Intensité maîtrisée, cohésion sous la direction de Coach Timothée." }
+        ],
+        gear: [
+          { id: "g1", label: "Ballons gonflés (min. 4)", checked: true },
+          { id: "g2", label: "Chasubles / dossards (2 couleurs)", checked: true },
+          { id: "g3", label: "Plots / coupelles de marquage", checked: false },
+          { id: "g4", label: "Bidons d'eau & trousse de secours", checked: false },
+          { id: "g5", label: "Carnet de cotisations & Toto", checked: true }
+        ],
+        match: {
+          opponent: "Étoile de Lomé",
+          competition: "Match amical — Robenga",
+          time: "Dimanche — Coup d'envoi 15h30",
+          venue: "Terrain de Robenga (RDV 14h45)",
+          note: "Tenue complète du club • Ponctualité et solidarité exigées."
+        },
+        matchHistory: []
+      };
+
+      let state = loadState();
+      let editingPlayerId = null;
+      let pendingNewPhoto = "";
+      let pendingModalPhoto = "";
+      let camStream = null;
+      let camFacingMode = "user";
+      let countdownTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(defaultState),
+            ...parsed,
+            match: { ...defaultState.match, ...(parsed.match || {}) },
+            players: Array.isArray(parsed.players) ? parsed.players : structuredClone(defaultState.players),
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            trainings: Array.isArray(parsed.trainings) ? parsed.trainings : structuredClone(defaultState.trainings),
+            gear: Array.isArray(parsed.gear) ? parsed.gear : structuredClone(defaultState.gear),
+            matchHistory: Array.isArray(parsed.matchHistory) ? parsed.matchHistory : []
+          };
+        } catch (e) {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast("Espace local plein : essayez de réduire le nombre de photos.");
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+
+      function clampFee(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        return Math.min(MAX_SESSION_FEE, Math.round(n));
+      }
+
+      function buildWhatsAppUrl(text) {
+        const digits = String(state.waNumber || "71730120").replace(/\D/g, "");
+        const prefix = String(state.waPrefix || "").replace(/\D/g, "");
+        const fullPhone = digits.startsWith(prefix) || !prefix ? digits : prefix + digits;
+        return `https://wa.me/${fullPhone}?text=${encodeURIComponent(text)}`;
+      }
+
+      function triggerWhatsApp(text, forceOpen = false) {
+        const url = buildWhatsAppUrl(text);
+        if (!forceOpen && !state.autoWaEnabled) {
+          return url;
+        }
+        const now = Date.now();
+        if (!forceOpen && now - (state.lastAutoWaAt || 0) < 3500) {
+          return url;
+        }
+        state.lastAutoWaAt = now;
+        saveState();
+        window.open(url, "_blank", "noopener");
+        return url;
+      }
+
+      function getActiveCrestSrc() {
+        return state.customLogoDataUrl || DEFAULT_CREST_URL;
+      }
+
+      function syncCrests() {
+        const src = getActiveCrestSrc();
+        document.getElementById("headerLogoImg").src = src;
+        document.getElementById("watermarkImg").src = src;
+        document.getElementById("posterLogoImg").src = src;
+      }
+
+      function getInitials(name) {
+        return (name || "?")
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((w) => w[0] || "")
+          .join("")
+          .toUpperCase() || "?";
+      }
+
+      // Compression photo carrée 240x240 JPEG haute netteté via Canvas
+      function compressImageDataUrl(dataUrlOrImg, size = 240, quality = 0.82) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const side = Math.min(img.width, img.height);
+            const sx = Math.max(0, (img.width - side) / 2);
+            const sy = Math.max(0, (img.height - side) / 2);
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve("");
+          img.src = dataUrlOrImg;
+        });
+      }
+
+      function readFileAsCompressedPhoto(file) {
+        return new Promise((resolve) => {
+          if (!file) return resolve("");
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            const compressed = await compressImageDataUrl(ev.target.result, 240, 0.82);
+            resolve(compressed);
+          };
+          reader.onerror = () => resolve("");
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Caméra automatique (getUserMedia)
+      async function openAutoCamera() {
+        const box = document.getElementById("autoCamBox");
+        const video = document.getElementById("autoCamVideo");
+        const statusEl = document.getElementById("camStatusText");
+        box.classList.add("open");
+        stopCameraStream();
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          statusEl.textContent = "Caméra non prise en charge ici : cliquez sur le cercle 📷 Photo pour choisir une image.";
+          return;
+        }
+
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: camFacingMode, width: { ideal: 480 }, height: { ideal: 480 } },
+            audio: false
+          });
+          video.srcObject = camStream;
+          statusEl.textContent = "Caméra prête. Lancez la capture auto (3s) ou cliquez sur Capturer maintenant.";
+        } catch (err) {
+          statusEl.textContent = "Accès caméra refusé ou indisponible : touchez le cercle 📷 Photo pour importer une image.";
+        }
+      }
+
+      function stopCameraStream() {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+        document.getElementById("camCountdown").textContent = "3";
+        if (camStream) {
+          camStream.getTracks().forEach((t) => t.stop());
+          camStream = null;
+        }
+      }
+
+      async function snapPhotoFromVideo() {
+        const video = document.getElementById("autoCamVideo");
+        if (!video || !video.videoWidth || !video.videoHeight) {
+          showToast("Caméra non active : utilisez le sélecteur photo.");
+          return;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = 240;
+        canvas.height = 240;
+        const ctx = canvas.getContext("2d");
+        const side = Math.min(video.videoWidth, video.videoHeight);
+        const sx = (video.videoWidth - side) / 2;
+        const sy = (video.videoHeight - side) / 2;
+        ctx.drawImage(video, sx, sy, side, side, 0, 0, 240, 240);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
+
+        if (editingPlayerId) {
+          pendingModalPhoto = dataUrl;
+          renderModalPhotoPreview();
+        } else {
+          pendingNewPhoto = dataUrl;
+          renderNewPlayerPhotoPreview();
+        }
+        stopCameraStream();
+        document.getElementById("autoCamBox").classList.remove("open");
+        showToast("Photo capturée automatiquement !");
+      }
+
+      function startAutoCountdown() {
+        clearInterval(countdownTimer);
+        let n = 3;
+        const cdEl = document.getElementById("camCountdown");
+        cdEl.textContent = String(n);
+        countdownTimer = setInterval(() => {
+          n -= 1;
+          if (n > 0) {
+            cdEl.textContent = String(n);
+          } else {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+            cdEl.textContent = "✓";
+            snapPhotoFromVideo();
+          }
+        }, 1000);
+      }
+
+      function renderNewPlayerPhotoPreview() {
+        const box = document.getElementById("newPlayerPhotoPreview");
+        if (pendingNewPhoto) {
+          box.innerHTML = `<img src="${pendingNewPhoto}" alt="Aperçu" />`;
+        } else {
+          box.innerHTML = `📷<br/>Photo`;
+        }
+      }
+
+      function renderModalPhotoPreview() {
+        const box = document.getElementById("modalPhotoPreview");
+        if (pendingModalPhoto) {
+          box.innerHTML = `<img src="${pendingModalPhoto}" alt="Photo joueur" />`;
+        } else {
+          box.innerHTML = `📷`;
+        }
+      }
+
+      function renderStats() {
+        const day = state.activeDay;
+        const sessionTotal = state.players.reduce((sum, p) => sum + clampFee(p[day]), 0);
+        const paidCount = state.players.filter((p) => clampFee(p[day]) > 0).length;
+        const satTotal = state.players.reduce((sum, p) => sum + clampFee(p.sat), 0);
+        const sunTotal = state.players.reduce((sum, p) => sum + clampFee(p.sun), 0);
+        const weekendTotal = satTotal + sunTotal;
+        const archivedTotal = state.history.reduce((sum, h) => sum + (Number(h.total) || 0), 0);
+        const totoGlobal = state.players.reduce((sum, p) => sum + (Number(p.toto) || 0), 0);
+
+        document.getElementById("statSession").textContent = `${sessionTotal} FCFA`;
+        document.getElementById("statSessionCount").textContent = `${paidCount} / ${state.players.length} payés (max 50F)`;
+        document.getElementById("statWeekend").textContent = `${weekendTotal} FCFA`;
+        document.getElementById("statWeekendDetail").textContent = `Sam ${satTotal}F • Dim ${sunTotal}F`;
+        document.getElementById("statGlobal").textContent = `${archivedTotal + weekendTotal} FCFA`;
+        document.getElementById("statTotoGlobal").textContent = `Toto cumulé : ${totoGlobal}F`;
+      }
+
+      function renderPlayers() {
+        const day = state.activeDay;
+        const query = (document.getElementById("searchPlayerInput").value || "").trim().toLowerCase();
+        const totoReq = Math.max(50, Number(state.totoRequired) || 200);
+        const listEl = document.getElementById("playerList");
+
+        document.getElementById("activeDayLabel").textContent = day === "sat" ? "Samedi" : "Dimanche";
+        document.getElementById("btnDaySat").classList.toggle("active", day === "sat");
+        document.getElementById("btnDaySun").classList.toggle("active", day === "sun");
+
+        const filtered = state.players.filter((p) => {
+          if (!query) return true;
+          return (
+            p.name.toLowerCase().includes(query) ||
+            String(p.number || "").includes(query)
+          );
+        });
+
+        document.getElementById("playerCountLabel").textContent = `${filtered.length}/${state.players.length}`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<p class="muted" style="text-align:center;padding:12px 0;">Aucun joueur trouvé.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = "";
+        filtered.forEach((p) => {
+          const fee = clampFee(p[day]);
+          const isPaid = fee > 0;
+          const totoVal = Number(p.toto) || 0;
+          const totoDone = totoVal >= totoReq;
+
+          const item = document.createElement("div");
+          item.className = `player-item ${isPaid ? "paid" : ""}`;
+
+          const main = document.createElement("div");
+          main.className = "player-main";
+          main.title = "Cliquer pour valider/annuler 50F • Cliquer sur la photo pour ouvrir la fiche";
+
+          const avatar = document.createElement("div");
+          avatar.className = "player-avatar";
+          avatar.innerHTML = p.photo
+            ? `<img src="${p.photo}" alt="${escapeHtml(p.name)}" />`
+            : `<span>${escapeHtml(getInitials(p.name))}</span>`;
+          avatar.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            openPlayerModal(p.id);
+          });
+
+          const info = document.createElement("div");
+          info.className = "player-info";
+          const numTag = p.number ? `#${p.number} • ` : "";
+          info.innerHTML = `
+            <div class="player-name">${numTag}${escapeHtml(p.name)}</div>
+            <div class="player-meta">
+              <span class="toto-pill ${totoDone ? "complete" : ""}">
+                Toto : ${totoVal}F / ${totoReq}F
+              </span>
+              <span>Sam ${clampFee(p.sat)}F • Dim ${clampFee(p.sun)}F</span>
+            </div>
+          `;
+
+          main.appendChild(avatar);
+          main.appendChild(info);
+          main.addEventListener("click", () => {
+            const nextVal = fee === MAX_SESSION_FEE ? 0 : MAX_SESSION_FEE;
+            const delta = nextVal - fee;
+            p[day] = nextVal;
+            p.toto = Math.max(0, (Number(p.toto) || 0) + delta);
+            saveState();
+            renderAll();
+            if (nextVal === MAX_SESSION_FEE) {
+              showToast(`${p.name} : +50 FCFA validé (Toto : ${p.toto}F)`);
+              triggerWhatsApp(
+                `FC LION BLESSÉ — ROBENGA (Coach Timothée)
+Cotisation ${day === "sat" ? "Samedi" : "Dimanche"} : +50 FCFA pour ${p.name}
+Toto cumulé : ${p.toto}F / ${totoReq}F`
+              );
+            }
+          });
+
+          const actions = document.createElement("div");
+          actions.className = "player-actions";
+
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "status-chip";
+          chip.textContent = isPaid ? `${fee} F` : "0 F";
+          chip.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            main.click();
+          });
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-outline btn-sm";
+          editBtn.textContent = "✎";
+          editBtn.title = "Modifier joueur / Toto / Photo";
+          editBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            openPlayerModal(p.id);
+          });
+
+          const waBtn = document.createElement("a");
+          waBtn.className = "btn btn-wa btn-sm";
+          waBtn.textContent = "💬";
+          waBtn.title = "Envoyer suivi WhatsApp";
+          waBtn.target = "_blank";
+          waBtn.rel = "noopener";
+          waBtn.href = buildWhatsAppUrl(
+            `FC LION BLESSÉ — ROBENGA (Coach Timothée)
+Joueur : ${p.name}
+Séance active (${day === "sat" ? "Samedi" : "Dimanche"}) : ${fee} FCFA
+Toto : ${totoVal}F / ${totoReq}F`
+          );
+
+          actions.appendChild(chip);
+          actions.appendChild(editBtn);
+          actions.appendChild(waBtn);
+
+          item.appendChild(main);
+          item.appendChild(actions);
+          listEl.appendChild(item);
+        });
+      }
+
+      function renderHistory() {
+        const el = document.getElementById("historyList");
+        if (!state.history.length) {
+          el.innerHTML = `<p class="muted">Aucun week-end archivé pour le moment.</p>`;
+          return;
+        }
+        el.innerHTML = state.history
+          .map(
+            (h) => `
+          <div class="history-item">
+            <div>
+              <strong>Semaine du ${escapeHtml(h.date)}</strong>
+              <div class="muted">Sam : ${h.sat}F • Dim : ${h.sun}F • ${h.playersCount} joueurs</div>
+            </div>
+            <div style="font-weight:800;color:var(--primary-dark);">${h.total} FCFA</div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function renderTrainings() {
+        const el = document.getElementById("trainingList");
+        if (!state.trainings.length) {
+          el.innerHTML = `<p class="muted">Aucune séance prévue.</p>`;
+          return;
+        }
+        el.innerHTML = state.trainings
+          .map(
+            (t) => `
+          <div class="session-card">
+            <div class="session-top">
+              <span>${escapeHtml(t.day)} — ${escapeHtml(t.focus)}</span>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="window.__delTraining('${t.id}')">✕</button>
+            </div>
+            ${t.notes ? `<div class="muted" style="margin-top:4px;">${escapeHtml(t.notes)}</div>` : ""}
+          </div>
+        `
+          )
+          .join("");
+
+        const gearEl = document.getElementById("gearList");
+        gearEl.innerHTML = state.gear
+          .map(
+            (g) => `
+          <label class="switch-row" style="cursor:pointer;">
+            <span>${escapeHtml(g.label)}</span>
+            <input type="checkbox" ${g.checked ? "checked" : ""} onchange="window.__toggleGear('${g.id}')" style="width:18px;height:18px;" />
+          </label>
+        `
+          )
+          .join("");
+      }
+
+      function renderMatchTab() {
+        const m = state.match;
+        document.getElementById("posterOpponent").textContent = m.opponent || "Équipe adverse";
+        document.getElementById("posterCompetition").textContent = m.competition || "";
+        document.getElementById("posterTime").textContent = m.time || "";
+        document.getElementById("posterVenue").textContent = m.venue || "";
+        document.getElementById("posterNote").textContent = m.note || "";
+
+        const checkEl = document.getElementById("convocationChecklist");
+        checkEl.innerHTML = "";
+        state.players.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `btn btn-sm ${p.convoked ? "btn-primary" : "btn-outline"}`;
+          btn.textContent = `${p.convoked ? "✓ " : ""}${p.number ? "#" + p.number + " " : ""}${p.name}`;
+          btn.addEventListener("click", () => {
+            p.convoked = !p.convoked;
+            saveState();
+            renderMatchTab();
+          });
+          checkEl.appendChild(btn);
+        });
+
+        const convokedPlayers = state.players.filter((p) => p.convoked);
+        document.getElementById("posterConvokedCount").textContent = String(convokedPlayers.length);
+        const strip = document.getElementById("posterConvokedStrip");
+        if (!convokedPlayers.length) {
+          strip.innerHTML = `<span class="muted" style="color:#cbd5e1;">Aucun joueur sélectionné</span>`;
+        } else {
+          strip.innerHTML = convokedPlayers
+            .map((p) => {
+              const av = p.photo
+                ? `<img src="${p.photo}" alt="${escapeHtml(p.name)}" />`
+                : `<span>${escapeHtml(getInitials(p.name))}</span>`;
+              return `<span class="convoked-chip">${av}<span>${escapeHtml(p.name)}</span></span>`;
+            })
+            .join("");
+        }
+
+        const mhEl = document.getElementById("matchHistoryList");
+        if (!state.matchHistory.length) {
+          mhEl.innerHTML = `<p class="muted">Aucun match enregistré pour le moment.</p>`;
+        } else {
+          mhEl.innerHTML = state.matchHistory
+            .map(
+              (item) => `
+            <div class="history-item">
+              <div>
+                <strong>FC Lion Blessé vs ${escapeHtml(item.opponent)}</strong>
+                <div class="muted">${escapeHtml(item.time)} • ${escapeHtml(item.venue)}</div>
+              </div>
+              <span class="badge" style="font-weight:800;color:var(--primary-dark);">${item.convokedCount} convoqués</span>
+            </div>
+          `
+            )
+            .join("");
+        }
+      }
+
+      function renderTabs() {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === state.activeTab);
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `tab-${state.activeTab}`);
+        });
+      }
+
+      function renderAll() {
+        syncCrests();
+        renderTabs();
+        renderStats();
+        renderPlayers();
+        renderHistory();
+        renderTrainings();
+        renderMatchTab();
+
+        document.getElementById("weekendDateInput").value = state.weekendDate || todayISO();
+        document.getElementById("totoRequiredInput").value = state.totoRequired || 200;
+        document.getElementById("waNumberInput").value = state.waNumber || "71730120";
+        document.getElementById("waPrefixInput").value = state.waPrefix || "";
+        document.getElementById("waDisplayNum").textContent = state.waNumber || "71730120";
+        document.getElementById("autoWaToggle").checked = Boolean(state.autoWaEnabled);
+
+        const waUrl = buildWhatsAppUrl(
+          `Bonjour Coach Timothée — FC LION BLESSÉ ROBENGA (Ensemble, plus forts).`
+        );
+        document.getElementById("headerWaLink").href = waUrl;
+      }
+
+      function openPlayerModal(id) {
+        const p = state.players.find((x) => x.id === id);
+        if (!p) return;
+        editingPlayerId = id;
+        pendingModalPhoto = p.photo || "";
+        document.getElementById("modalNameInput").value = p.name;
+        document.getElementById("modalNumInput").value = p.number || "";
+        document.getElementById("modalSessionInput").value = clampFee(p[state.activeDay]);
+        document.getElementById("modalTotoInput").value = Number(p.toto) || 0;
+        document.getElementById("modalTotoSummary").textContent =
+          `Toto actuel : ${Number(p.toto) || 0}F (Exigé : ${state.totoRequired}F)`;
+        renderModalPhotoPreview();
+        document.getElementById("playerModal").classList.add("open");
+      }
+
+      function closePlayerModal() {
+        editingPlayerId = null;
+        pendingModalPhoto = "";
+        document.getElementById("playerModal").classList.remove("open");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Événements navigation & séances
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderTabs();
+        });
+      });
+
+      document.getElementById("btnDaySat").addEventListener("click", () => {
+        state.activeDay = "sat";
+        saveState();
+        renderStats();
+        renderPlayers();
+      });
+
+      document.getElementById("btnDaySun").addEventListener("click", () => {
+        state.activeDay = "sun";
+        saveState();
+        renderStats();
+        renderPlayers();
+      });
+
+      document.getElementById("weekendDateInput").addEventListener("change", (e) => {
+        state.weekendDate = e.target.value || todayISO();
+        saveState();
+      });
+
+      document.getElementById("totoRequiredInput").addEventListener("change", (e) => {
+        state.totoRequired = Math.max(50, Number(e.target.value) || 200);
+        saveState();
+        renderPlayers();
+      });
+
+      document.getElementById("autoWaToggle").addEventListener("change", (e) => {
+        state.autoWaEnabled = e.target.checked;
+        saveState();
+        showToast(state.autoWaEnabled ? "Ouverture auto WhatsApp activée" : "Ouverture auto WhatsApp désactivée");
+      });
+
+      document.getElementById("searchPlayerInput").addEventListener("input", renderPlayers);
+
+      document.getElementById("btnPayAll50").addEventListener("click", () => {
+        const day = state.activeDay;
+        let added = 0;
+        state.players.forEach((p) => {
+          const prev = clampFee(p[day]);
+          if (prev < MAX_SESSION_FEE) {
+            const diff = MAX_SESSION_FEE - prev;
+            p[day] = MAX_SESSION_FEE;
+            p.toto = (Number(p.toto) || 0) + diff;
+            added += diff;
+          }
+        });
+        saveState();
+        renderAll();
+        showToast(`Tous validés à 50 FCFA (+${added}F ajoutés)`);
+      });
+
+      document.getElementById("btnArchiveWeekend").addEventListener("click", () => {
+        const sat = state.players.reduce((s, p) => s + clampFee(p.sat), 0);
+        const sun = state.players.reduce((s, p) => s + clampFee(p.sun), 0);
+        const total = sat + sun;
+        if (total === 0 && !state.players.length) {
+          showToast("Aucune cotisation à archiver.");
+          return;
+        }
+        state.history.unshift({
+          id: "h_" + Date.now(),
+          date: state.weekendDate || todayISO(),
+          sat,
+          sun,
+          total,
+          playersCount: state.players.length
+        });
+        state.players.forEach((p) => {
+          p.sat = 0;
+          p.sun = 0;
+        });
+        saveState();
+        renderAll();
+        showToast(`Week-end archivé (${total} FCFA)`);
+      });
+
+      document.getElementById("btnClearHistory").addEventListener("click", () => {
+        state.history = [];
+        saveState();
+        renderHistory();
+        renderStats();
+        showToast("Historique vidé");
+      });
+
+      function buildBilanText() {
+        const day = state.activeDay;
+        const totoReq = Math.max(50, Number(state.totoRequired) || 200);
+        const lines = state.players.map((p) => {
+          const fee = clampFee(p[day]);
+          const toto = Number(p.toto) || 0;
+          return `- ${p.number ? "#" + p.number + " " : ""}${p.name} : ${fee}F (${day === "sat" ? "Sam" : "Dim"}) | Toto: ${toto}F/${totoReq}F`;
+        });
+        const sessionTotal = state.players.reduce((s, p) => s + clampFee(p[day]), 0);
+        const totoTotal = state.players.reduce((s, p) => s + (Number(p.toto) || 0), 0);
+        return [
+          `🦁 *FC LION BLESSÉ — ROBENGA*`,
+          `Coach : *Timothée* • Date : ${state.weekendDate}`,
+          `Séance (${day === "sat" ? "Samedi" : "Dimanche"}) : *${sessionTotal} FCFA* (max 50F/joueur)`,
+          `Toto global équipe : *${totoTotal} FCFA*`,
+          `------------------`,
+          ...lines
+        ].join("
+");
+      }
+
+      document.getElementById("btnSendWaBilan").addEventListener("click", () => {
+        triggerWhatsApp(buildBilanText(), true);
+      });
+
+      // Ajout joueur + photo auto
+      document.getElementById("newPlayerPhotoBtn").addEventListener("click", () => {
+        document.getElementById("newPlayerFileInput").click();
+      });
+
+      document.getElementById("newPlayerFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        pendingNewPhoto = await readFileAsCompressedPhoto(file);
+        renderNewPlayerPhotoPreview();
+        e.target.value = "";
+        showToast("Photo prête pour le nouveau joueur");
+      });
+
+      document.getElementById("btnToggleAutoCam").addEventListener("click", () => {
+        const box = document.getElementById("autoCamBox");
+        if (box.classList.contains("open")) {
+          stopCameraStream();
+          box.classList.remove("open");
+        } else {
+          openAutoCamera();
+        }
+      });
+
+      document.getElementById("btnSwitchCam").addEventListener("click", () => {
+        camFacingMode = camFacingMode === "user" ? "environment" : "user";
+        openAutoCamera();
+      });
+
+      document.getElementById("btnStartAutoCountdown").addEventListener("click", startAutoCountdown);
+      document.getElementById("btnSnapNow").addEventListener("click", snapPhotoFromVideo);
+      document.getElementById("btnCloseCam").addEventListener("click", () => {
+        stopCameraStream();
+        document.getElementById("autoCamBox").classList.remove("open");
+      });
+
+      document.getElementById("addPlayerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("newPlayerName");
+        const numInput = document.getElementById("newPlayerNum");
+        const name = (nameInput.value || "").trim();
+        if (!name) return;
+
+        const newPlayer = {
+          id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name,
+          number: numInput.value ? Number(numInput.value) : "",
+          photo: pendingNewPhoto || "",
+          toto: 0,
+          sat: 0,
+          sun: 0,
+          convoked: true
+        };
+        state.players.unshift(newPlayer);
+        pendingNewPhoto = "";
+        renderNewPlayerPhotoPreview();
+        nameInput.value = "";
+        numInput.value = "";
+        saveState();
+        renderAll();
+        showToast(`${name} ajouté à l'effectif`);
+      });
+
+      // Modal joueur
+      document.getElementById("closePlayerModal").addEventListener("click", closePlayerModal);
+      document.getElementById("playerModal").addEventListener("click", (e) => {
+        if (e.target.id === "playerModal") closePlayerModal();
+      });
+
+      document.getElementById("modalPhotoBtn").addEventListener("click", () => {
+        document.getElementById("modalPhotoInput").click();
+      });
+
+      document.getElementById("modalPhotoInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        pendingModalPhoto = await readFileAsCompressedPhoto(file);
+        renderModalPhotoPreview();
+        e.target.value = "";
+      });
+
+      document.getElementById("savePlayerModalBtn").addEventListener("click", () => {
+        const p = state.players.find((x) => x.id === editingPlayerId);
+        if (!p) return;
+        const nextName = (document.getElementById("modalNameInput").value || "").trim();
+        if (!nextName) return;
+        p.name = nextName;
+        const numVal = document.getElementById("modalNumInput").value;
+        p.number = numVal ? Number(numVal) : "";
+        p[state.activeDay] = clampFee(document.getElementById("modalSessionInput").value);
+        p.toto = Math.max(0, Number(document.getElementById("modalTotoInput").value) || 0);
+        p.photo = pendingModalPhoto || "";
+        saveState();
+        closePlayerModal();
+        renderAll();
+        showToast("Fiche joueur mise à jour");
+      });
+
+      document.getElementById("modalSendWaBtn").addEventListener("click", () => {
+        const p = state.players.find((x) => x.id === editingPlayerId);
+        if (!p) return;
+        const totoReq = Math.max(50, Number(state.totoRequired) || 200);
+        const msg = [
+          `🦁 *FC LION BLESSÉ — ROBENGA* (Coach Timothée)`,
+          `Joueur : *${p.name}*`,
+          `Cotisation ${state.activeDay === "sat" ? "Samedi" : "Dimanche"} : *${clampFee(p[state.activeDay])} FCFA*`,
+          `Toto : *${Number(p.toto) || 0}F / ${totoReq}F*`
+        ].join("
+");
+        triggerWhatsApp(msg, true);
+      });
+
+      document.getElementById("deletePlayerModalBtn").addEventListener("click", () => {
+        if (!editingPlayerId) return;
+        state.players = state.players.filter((x) => x.id !== editingPlayerId);
+        saveState();
+        closePlayerModal();
+        renderAll();
+        showToast("Joueur supprimé");
+      });
+
+      // Entraînements
+      document.getElementById("btnAddTraining").addEventListener("click", () => {
+        const day = (document.getElementById("trDayInput").value || "").trim();
+        const focus = (document.getElementById("trFocusInput").value || "").trim();
+        const notes = (document.getElementById("trNotesInput").value || "").trim();
+        if (!day && !focus) {
+          showToast("Indiquez au moins un jour ou un thème.");
+          return;
+        }
+        state.trainings.unshift({
+          id: "t_" + Date.now(),
+          day: day || "Séance programmée",
+          focus: focus || "Travail collectif",
+          notes
+        });
+        document.getElementById("trDayInput").value = "";
+        document.getElementById("trFocusInput").value = "";
+        document.getElementById("trNotesInput").value = "";
+        saveState();
+        renderTrainings();
+        showToast("Séance ajoutée");
+      });
+
+      window.__delTraining = (id) => {
+        state.trainings = state.trainings.filter((t) => t.id !== id);
+        saveState();
+        renderTrainings();
+      };
+
+      window.__toggleGear = (id) => {
+        const item = state.gear.find((g) => g.id === id);
+        if (item) {
+          item.checked = !item.checked;
+          saveState();
+        }
+      };
+
+      document.getElementById("btnSendWaTraining").addEventListener("click", () => {
+        const lines = state.trainings.map(
+          (t) => `• *${t.day}* — ${t.focus}${t.notes ? " (" + t.notes + ")" : ""}`
+        );
+        const msg = [
+          `⚽ *PROGRAMME D'ENTRAÎNEMENT — FC LION BLESSÉ ROBENGA*`,
+          `Coach : *Timothée* ("Ensemble, plus forts")`,
+          `------------------`,
+          ...(lines.length ? lines : ["Séances à venir"])
+        ].join("
+");
+        triggerWhatsApp(msg, true);
+      });
+
+      // Jour de match
+      ["matchOpponent", "matchCompetition", "matchTime", "matchVenue", "matchNote"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          state.match = {
+            opponent: document.getElementById("matchOpponent").value,
+            competition: document.getElementById("matchCompetition").value,
+            time: document.getElementById("matchTime").value,
+            venue: document.getElementById("matchVenue").value,
+            note: document.getElementById("matchNote").value
+          };
+          saveState();
+          renderMatchTab();
+        });
+      });
+
+      document.getElementById("btnSelectAllConvoked").addEventListener("click", () => {
+        state.players.forEach((p) => (p.convoked = true));
+        saveState();
+        renderMatchTab();
+      });
+
+      document.getElementById("btnClearConvoked").addEventListener("click", () => {
+        state.players.forEach((p) => (p.convoked = false));
+        saveState();
+        renderMatchTab();
+      });
+
+      document.getElementById("btnSaveMatchHistory").addEventListener("click", () => {
+        const convokedCount = state.players.filter((p) => p.convoked).length;
+        state.matchHistory.unshift({
+          id: "m_" + Date.now(),
+          opponent: state.match.opponent || "Équipe adverse",
+          time: state.match.time || "",
+          venue: state.match.venue || "",
+          convokedCount
+        });
+        saveState();
+        renderMatchTab();
+        showToast("Match enregistré dans l'historique");
+      });
+
+      document.getElementById("btnSendWaMatch").addEventListener("click", () => {
+        const conv = state.players
+          .filter((p) => p.convoked)
+          .map((p) => `${p.number ? "#" + p.number + " " : ""}${p.name}`)
+          .join(", ");
+        const msg = [
+          `🔥 *JOUR DE MATCH — FC LION BLESSÉ ROBENGA*`,
+          `⚔️ *FC LION BLESSÉ* vs *${state.match.opponent}*`,
+          `🏆 ${state.match.competition}`,
+          `🕒 ${state.match.time}`,
+          `📍 ${state.match.venue}`,
+          `🎙️ Coach Timothée : ${state.match.note}`,
+          `👥 Convoqués : ${conv || "À confirmer"}`
+        ].join("
+");
+        triggerWhatsApp(msg, true);
+      });
+
+      // Configuration WhatsApp, Logo & Guide GitHub Pages
+      document.getElementById("btnSaveWaConfig").addEventListener("click", () => {
+        state.waNumber = (document.getElementById("waNumberInput").value || "71730120").trim();
+        state.waPrefix = (document.getElementById("waPrefixInput").value || "").trim();
+        saveState();
+        renderAll();
+        showToast(`Numéro WhatsApp mis à jour : ${state.waNumber}`);
+      });
+
+      document.getElementById("btnImportLogoFile").addEventListener("click", () => {
+        document.getElementById("logoFileInput").click();
+      });
+
+      document.getElementById("logoTrigger").addEventListener("click", () => {
+        document.getElementById("logoFileInput").click();
+      });
+
+      document.getElementById("logoFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        state.customLogoDataUrl = await readFileAsCompressedPhoto(file);
+        saveState();
+        syncCrests();
+        e.target.value = "";
+        showToast("Écusson du club mis à jour !");
+      });
+
+      document.getElementById("btnCopyShareGuide").addEventListener("click", async () => {
+        const guide = [
+          "Publication GitHub Pages — FC LION BLESSÉ ROBENGA :",
+          "1. Enregistrez ce fichier sous le nom exact : index.html",
+          "2. Connectez-vous sur github.com et créez un dépôt public (ex: fc-lion-blesse-robenga).",
+          "3. Ajoutez index.html via Add file > Upload files puis Commit changes.",
+          "4. Dans Settings > Pages, choisissez Deploy from a branch > main > / (root) > Save.",
+          "5. Partagez le lien https://votre-nom.github.io/fc-lion-blesse-robenga/"
+        ].join("
+");
+        try {
+          await navigator.clipboard.writeText(guide);
+          showToast("Guide GitHub Pages copié !");
+        } catch (err) {
+          showToast("Guide prêt à être copié manuellement.");
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
